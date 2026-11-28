@@ -2,53 +2,47 @@ name: Telegram 跳转（Stash 转换版）
 author: panda𝕏 / IBL3ND（原始模块）
 homepage: https://github.com/IBL3ND/module
 desc: |-
-  将 t.me / telegram.me 链接跳转到所选 Telegram 客户端。
-  从 Egern 模块转换为 Stash 覆写：客户端选择用 Stash 覆写参数实现，
-  重定向脚本改用 Stash 原生 URL Rewrite，不再使用 JavaScript。
-  默认不启用；安装后请在覆写参数中选择目标客户端，再启用覆写。
-  注意：HTTPS 跳转依赖 Stash 已开启 MitM 且信任其 CA；本覆写只声明需解密的域名，不提供证书、也不修改全局 MitM 开关。
+  把 t.me / telegram.me 链接用 Stash 原生 302 URL Rewrite 跳转到所选 Telegram 客户端。
+  参数为实际 URL scheme：Regram 用 tg（Regram-ios 已注册 tg://），Telegram 也用 tg。
+  依赖 Stash 已开启 MitM 并信任其 CA，否则 HTTPS 请求不会进入 HTTP 引擎。
 category: URL 重写
 arguments-version: 1
 arguments:
   CLIENT:
     type: select
     title: Telegram 客户端
-    description: 选择要跳转到的 Telegram 客户端；Telegram 为不改动，Regram 用 tg:// 以兼容 Regram-ios。
-    default: Telegram
+    description: 直接选择 URL scheme；Regram 请选 tg://。
+    default: tg
     options:
-      - value: Telegram
-        label: Telegram（不改动）
-      - value: Nagram
-        label: Nagram
-      - value: Swiftgram
-        label: Swiftgram
-      - value: Turrit
-        label: Turrit
-      - value: iMe
-        label: iMe
-      - value: Nicegram
-        label: Nicegram
-      - value: Lingogram
-        label: Lingogram
-      - value: Regram
-        label: Regram
+      - value: tg
+        label: Telegram / Regram（tg://）
+      - value: na
+        label: Nagram（na://）
+      - value: sg
+        label: Swiftgram（sg://）
+      - value: turrit
+        label: Turrit（turrit://）
+      - value: ime
+        label: iMe（ime://）
+      - value: ng
+        label: Nicegram（ng://）
+      - value: lingo
+        label: Lingogram（lingo://）
 http:
   #!replace
   mitm:
     - t.me
     - telegram.me
   url-rewrite:
-    - '^https?://t\.me/(?:s/)?joinchat/([^?]+) https://regramtemp.local/join?invite=$1 302'
-    - '^https?://t\.me/(?:s/)\+([^/?]+) https://regramtemp.local/join?invite=$1 302'
-    - '^https?://telegram\.me/(?:s/)?joinchat/([^?]+) https://regramtemp.local/join?invite=$1 302'
-    - '^https?://telegram\.me/(?:s/)\+([^/?]+) https://regramtemp.local/join?invite=$1 302'
-    - '^https?://t\.me/(?:s/)?addstickers/([^/?]+) https://regramtemp.local/addstickers?set=$1 302'
-    - '^https?://telegram\.me/(?:s/)?addstickers/([^/?]+) https://regramtemp.local/addstickers?set=$1 302'
-    - '^https?://t\.me/(?:s/)?share/url\?url=([^&]+)&text=([^&]+) https://regramtemp.local/msg_url?url=$1&text=$2 302'
-    - '^https?://telegram\.me/(?:s/)?share/url\?url=([^&]+)&text=([^&]+) https://regramtemp.local/msg_url?url=$1&text=$2 302'
-    - '^https?://t\.me/(?:s/)?([^/?]+)/(\d+) https://regramtemp.local/resolve?domain=$1&post=$2 302'
-    - '^https?://telegram\.me/(?:s/)?([^/?]+)/(\d+) https://regramtemp.local/resolve?domain=$1&post=$2 302'
-    - '^https?://t\.me/(?:s/)?([^/?]+) https://regramtemp.local/resolve?domain=$1 302'
-    - '^https?://telegram\.me/(?:s/)?([^/?]+) https://regramtemp.local/resolve?domain=$1 302'
-  header-rewrite:
-    - '^https://regramtemp\.local/ response-replace-regex Location ^https://regramtemp\.local/(.*)$ tg://$1'
+    - '^https?://t\.me/(?:s/)?joinchat/([^?]+) ${args.CLIENT}://join?invite=$1 302'
+    - '^https?://t\.me/(?:s/)\+([^/?]+) ${args.CLIENT}://join?invite=$1 302'
+    - '^https?://telegram\.me/(?:s/)?joinchat/([^?]+) ${args.CLIENT}://join?invite=$1 302'
+    - '^https?://telegram\.me/(?:s/)\+([^/?]+) ${args.CLIENT}://join?invite=$1 302'
+    - '^https?://t\.me/(?:s/)?addstickers/([^/?]+) ${args.CLIENT}://addstickers?set=$1 302'
+    - '^https?://telegram\.me/(?:s/)?addstickers/([^/?]+) ${args.CLIENT}://addstickers?set=$1 302'
+    - '^https?://t\.me/(?:s/)?share/url\?url=([^&]+)&text=([^&]+) ${args.CLIENT}://msg_url?url=$1&text=$2 302'
+    - '^https?://telegram\.me/(?:s/)?share/url\?url=([^&]+)&text=([^&]+) ${args.CLIENT}://msg_url?url=$1&text=$2 302'
+    - '^https?://t\.me/(?:s/)?([^/?]+)/(\d+) ${args.CLIENT}://resolve?domain=$1&post=$2 302'
+    - '^https?://telegram\.me/(?:s/)?([^/?]+)/(\d+) ${args.CLIENT}://resolve?domain=$1&post=$2 302'
+    - '^https?://t\.me/(?:s/)?([^/?]+) ${args.CLIENT}://resolve?domain=$1 302'
+    - '^https?://telegram\.me/(?:s/)?([^/?]+) ${args.CLIENT}://resolve?domain=$1 302'
