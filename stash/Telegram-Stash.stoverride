@@ -13,7 +13,7 @@ arguments:
   CLIENT:
     type: select
     title: Telegram 客户端
-    description: 选择要跳转到的 Telegram 客户端；Telegram 为不改动，Regram 为跳转 Regram。
+    description: 选择要跳转到的 Telegram 客户端；Telegram 为不改动，Regram 用 tg:// 以兼容 Regram-ios。
     default: Telegram
     options:
       - value: Telegram
@@ -38,17 +38,17 @@ http:
     - t.me
     - telegram.me
   url-rewrite:
-    - '^https?://t\.me/(?:s/)?joinchat/([^?]+) https://${args.CLIENT}temp.local/join?invite=$1 302'
-    - '^https?://t\.me/(?:s/)\+([^/?]+) https://${args.CLIENT}temp.local/join?invite=$1 302'
-    - '^https?://telegram\.me/(?:s/)?joinchat/([^?]+) https://${args.CLIENT}temp.local/join?invite=$1 302'
-    - '^https?://telegram\.me/(?:s/)\+([^/?]+) https://${args.CLIENT}temp.local/join?invite=$1 302'
-    - '^https?://t\.me/(?:s/)?addstickers/([^/?]+) https://${args.CLIENT}temp.local/addstickers?set=$1 302'
-    - '^https?://telegram\.me/(?:s/)?addstickers/([^/?]+) https://${args.CLIENT}temp.local/addstickers?set=$1 302'
-    - '^https?://t\.me/(?:s/)?share/url\?url=([^&]+)&text=([^&]+) https://${args.CLIENT}temp.local/msg_url?url=$1&text=$2 302'
-    - '^https?://telegram\.me/(?:s/)?share/url\?url=([^&]+)&text=([^&]+) https://${args.CLIENT}temp.local/msg_url?url=$1&text=$2 302'
-    - '^https?://t\.me/(?:s/)?([^/?]+)/(\d+) https://${args.CLIENT}temp.local/resolve?domain=$1&post=$2 302'
-    - '^https?://telegram\.me/(?:s/)?([^/?]+)/(\d+) https://${args.CLIENT}temp.local/resolve?domain=$1&post=$2 302'
-    - '^https?://t\.me/(?:s/)?([^/?]+) https://${args.CLIENT}temp.local/resolve?domain=$1 302'
-    - '^https?://telegram\.me/(?:s/)?([^/?]+) https://${args.CLIENT}temp.local/resolve?domain=$1 302'
+    - '^https?://t\.me/(?:s/)?joinchat/([^?]+) https://regramtemp.local/join?invite=$1 302'
+    - '^https?://t\.me/(?:s/)\+([^/?]+) https://regramtemp.local/join?invite=$1 302'
+    - '^https?://telegram\.me/(?:s/)?joinchat/([^?]+) https://regramtemp.local/join?invite=$1 302'
+    - '^https?://telegram\.me/(?:s/)\+([^/?]+) https://regramtemp.local/join?invite=$1 302'
+    - '^https?://t\.me/(?:s/)?addstickers/([^/?]+) https://regramtemp.local/addstickers?set=$1 302'
+    - '^https?://telegram\.me/(?:s/)?addstickers/([^/?]+) https://regramtemp.local/addstickers?set=$1 302'
+    - '^https?://t\.me/(?:s/)?share/url\?url=([^&]+)&text=([^&]+) https://regramtemp.local/msg_url?url=$1&text=$2 302'
+    - '^https?://telegram\.me/(?:s/)?share/url\?url=([^&]+)&text=([^&]+) https://regramtemp.local/msg_url?url=$1&text=$2 302'
+    - '^https?://t\.me/(?:s/)?([^/?]+)/(\d+) https://regramtemp.local/resolve?domain=$1&post=$2 302'
+    - '^https?://telegram\.me/(?:s/)?([^/?]+)/(\d+) https://regramtemp.local/resolve?domain=$1&post=$2 302'
+    - '^https?://t\.me/(?:s/)?([^/?]+) https://regramtemp.local/resolve?domain=$1 302'
+    - '^https?://telegram\.me/(?:s/)?([^/?]+) https://regramtemp.local/resolve?domain=$1 302'
   header-rewrite:
-    - '^https://(?:tg|na|sg|turrit|ime|ng|lingo|regram)temp\.local/ response-replace-regex Location ^https://([a-z]+)temp\.local/(.*)$ $1://$2'
+    - '^https://regramtemp\.local/ response-replace-regex Location ^https://regramtemp\.local/(.*)$ tg://$1'
