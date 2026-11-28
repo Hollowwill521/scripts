@@ -1,0 +1,54 @@
+name: Telegram 跳转（Stash 转换版）
+author: panda𝕏 / IBL3ND（原始模块）
+homepage: https://github.com/IBL3ND/module
+desc: |-
+  将 t.me / telegram.me 链接跳转到所选 Telegram 客户端。
+  从 Egern 模块转换为 Stash 覆写：客户端选择用 Stash 覆写参数实现，
+  重定向脚本改用 Stash 原生 URL Rewrite，不再使用 JavaScript。
+  默认不启用；安装后请在覆写参数中选择目标客户端，再启用覆写。
+  注意：HTTPS 跳转依赖 Stash 已开启 MitM 且信任其 CA；本覆写只声明需解密的域名，不提供证书、也不修改全局 MitM 开关。
+category: URL 重写
+arguments-version: 1
+arguments:
+  CLIENT:
+    type: select
+    title: Telegram 客户端
+    description: 选择要跳转到的 Telegram 客户端；Telegram 为不改动，Regram 为跳转 Regram。
+    default: Telegram
+    options:
+      - value: Telegram
+        label: Telegram（不改动）
+      - value: Nagram
+        label: Nagram
+      - value: Swiftgram
+        label: Swiftgram
+      - value: Turrit
+        label: Turrit
+      - value: iMe
+        label: iMe
+      - value: Nicegram
+        label: Nicegram
+      - value: Lingogram
+        label: Lingogram
+      - value: Regram
+        label: Regram
+http:
+  #!replace
+  mitm:
+    - t.me
+    - telegram.me
+  url-rewrite:
+    - '^https?://t\.me/(?:s/)?joinchat/([^?]+) https://${args.CLIENT}temp.local/join?invite=$1 302'
+    - '^https?://t\.me/(?:s/)\+([^/?]+) https://${args.CLIENT}temp.local/join?invite=$1 302'
+    - '^https?://telegram\.me/(?:s/)?joinchat/([^?]+) https://${args.CLIENT}temp.local/join?invite=$1 302'
+    - '^https?://telegram\.me/(?:s/)\+([^/?]+) https://${args.CLIENT}temp.local/join?invite=$1 302'
+    - '^https?://t\.me/(?:s/)?addstickers/([^/?]+) https://${args.CLIENT}temp.local/addstickers?set=$1 302'
+    - '^https?://telegram\.me/(?:s/)?addstickers/([^/?]+) https://${args.CLIENT}temp.local/addstickers?set=$1 302'
+    - '^https?://t\.me/(?:s/)?share/url\?url=([^&]+)&text=([^&]+) https://${args.CLIENT}temp.local/msg_url?url=$1&text=$2 302'
+    - '^https?://telegram\.me/(?:s/)?share/url\?url=([^&]+)&text=([^&]+) https://${args.CLIENT}temp.local/msg_url?url=$1&text=$2 302'
+    - '^https?://t\.me/(?:s/)?([^/?]+)/(\d+) https://${args.CLIENT}temp.local/resolve?domain=$1&post=$2 302'
+    - '^https?://telegram\.me/(?:s/)?([^/?]+)/(\d+) https://${args.CLIENT}temp.local/resolve?domain=$1&post=$2 302'
+    - '^https?://t\.me/(?:s/)?([^/?]+) https://${args.CLIENT}temp.local/resolve?domain=$1 302'
+    - '^https?://telegram\.me/(?:s/)?([^/?]+) https://${args.CLIENT}temp.local/resolve?domain=$1 302'
+  header-rewrite:
+    - '^https://(?:tg|na|sg|turrit|ime|ng|lingo|regram)temp\.local/ response-replace-regex Location ^https://([a-z]+)temp\.local/(.*)$ $1://$2'
