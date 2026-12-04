@@ -23,7 +23,7 @@ hostname = grpc.biliapi.net, app.bilibili.com
 [Script]
 # PlayViewUnite 请求：替换大会员身份 → 解锁 VIP 画质流（二进制 protobuf 体原样透传）
 # 导入后把第二个参数换成自己的凭据：access_key|mid|buvid|x-bili-ticket
-request if ${url} ~ = /^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite/i then script("https://raw.githubusercontent.com/Hollowwill521/scripts/main/scripts/loon/bilibili.vip.js") with requires_body=true, binary_body_mode=true, timeout=60, tag="哔哩哔哩VIP-请求"
+request if ${url} ~ = /^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite/i then script("https://ddgksf2013.top/scripts/bilibili.vip.js") with requires_body=true, binary_body_mode=true, timeout=60, tag="哔哩哔哩VIP-请求"
 
 # 账号信息响应：界面显示"年度大会员"（仅显示效果）
-response if ${url} ~ = /^https?:\/\/app\.bilibili\.com\/x\/v2\/account\//i then script("https://raw.githubusercontent.com/Hollowwill521/scripts/main/scripts/loon/bili_myinfo_vip.js") with requires_body=true, timeout=60, tag="哔哩哔哩VIP-响应"
+response if ${url} ~ = /^https?:\/\/app\.bilibili\.com\/x\/v2\/account\//i then script("https://ddgksf2013.top/scripts/bili_myinfo_vip.js") with requires_body=true, timeout=60, tag="哔哩哔哩VIP-响应"
