@@ -9,9 +9,8 @@
 #!tag=bilibili
 #!system=
 #!system_version =
-#!loon_version = 983
-#!date=2026-12-04 22:55:00
-#!remark=改编自墨鱼手记(ddgksf2013.top)的哔哩哔哩VIP脚本（新版 Script 语法，Loon 3.5.1 983+）。
+#!date=2026-12-04 23:30:00
+#!remark=改编自墨鱼手记(ddgksf2013.top)的哔哩哔哩VIP脚本（兼容新版/旧版 Script 语法）。
 #!remark=【重要】请求脚本默认不带凭据（原样放行，仅保留“我的”页面大会员显示效果）。
 #!remark=如需解锁 VIP 播放画质：导入插件后，把 [Script] 里请求规则的 script() 第二个参数
 #!remark=改成自己的大会员凭据，格式 access_key|mid|buvid|x-bili-ticket（四个用|分隔）。
