@@ -7,7 +7,7 @@ category: 工具
 arguments-version: 1
 arguments:
   TF_IDS:
-    type: text
+    type: input
     title: TF 链接 ID
     description: 手动填写 TestFlight 邀请链接 ID，多个用英文逗号分隔。如 ABC12345,DEF67890
     default: ""
