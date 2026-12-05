@@ -1,16 +1,5 @@
 name: TestFlight自动加入
-desc: 监控TestFlight应用邀请，每5秒自动检查并加入。首次需打开TestFlight App抓取参数。
-author: Hollowwill521
-homepage: https://github.com/Hollowwill521/scripts
-category: 工具
-arguments-version: 1
-arguments:
-  TF_IDS:
-    type: input
-    title: TF链接ID
-    description: 手动填写TestFlight邀请链接ID，多个用英文逗号分隔
-    default: ''
-
+desc: 监控TestFlight应用邀请，自动检查并加入。首次需打开TestFlight App抓取参数。
 http:
   mitm:
     - testflight.apple.com
@@ -20,12 +9,6 @@ http:
       type: request
       require-body: true
       timeout: 10
-    - match: ^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$
-      name: AutoJoinTF
-      type: request
-      require-body: true
-      timeout: 10
-
 script-providers:
   AutoJoinTF:
     url: https://raw.githubusercontent.com/Hollowwill521/scripts/main/stash/AutoJoinTF.js
