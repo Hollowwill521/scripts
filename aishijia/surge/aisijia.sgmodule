@@ -3,7 +3,7 @@
 #!category = AdBlock
 #!desc = 爱视家 App 广告位、开屏页、弹窗、云推广与云存储入口拦截（Map Local 本地响应清洗）
 #!homepage = https://github.com/Hollowwill521/scripts
-#!version = 1.0.1
+#!version = 1.0.2
 #!date = 2026-12-08
 [MITM]
 hostname = %APPEND% openapi.dvr163.com
@@ -19,7 +19,7 @@ AND,((DOMAIN-SUFFIX,anythinktech.com,extended-matching),(PROTOCOL,QUIC)),REJECT-
 AND,((DOMAIN-SUFFIX,attrsense.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
 DOMAIN-SUFFIX,dvr163.com,DIRECT
 
-# --- Map Local ---
+[Map Local]
 ^https?:\/\/openapi\.dvr163\.com(?::443)?\/app_adv\/adv data-type=text data="{\"count\":0,\"list\":[]}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/OperationSlotApi\/getOperationSlotList data-type=text data="{\"ack\":\"200\",\"msg\":\"ok\",\"data\":{\"list\":[]}}" status-code=200 header="Content-Type:application/json"
 ^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/ThirdAdAppApi\/adExposureRatioControl data-type=text data="{\"ack\":\"200\",\"msg\":\"ok\",\"data\":{\"contentChanged\":0}}" status-code=200 header="Content-Type:application/json"
