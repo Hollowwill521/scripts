@@ -1,12 +1,12 @@
-name: '爱视家去广告（dvr163）'
-desc: |-
-  爱视家 App 广告位、开屏页、弹窗、云推广与云存储入口清理
-  云存储入口已验证安全（custom/clist 手术）
-author: 'Hollowwill[https://github.com/Hollowwill521]'
-homepage: 'https://github.com/Hollowwill521/scripts'
-icon: 'https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/icon.png'
-category: '去广告'
-date: '2026-12-08'
+#!name = 爱视家去广告（dvr163）
+#!desc = 爱视家 App 广告位、开屏页、弹窗、云推广与云存储入口清理
+#!author = Hollowwill[https://github.com/Hollowwill521]
+#!category = 去广告
+#!icon = https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/icon.png
+#!system = iOS
+#!version = 1.0.0
+#!date = 2026-12-08
+#!sort = 100
 
 rules:
   - DOMAIN, statisticslinks.com, REJECT
@@ -16,8 +16,7 @@ rules:
 
 http:
   mitm:
-    hostname:
-      - openapi.dvr163.com
+    - openapi.dvr163.com
   script:
     - match: '^https?:\/\/openapi\.dvr163\.com(?::443)?\/app_adv\/adv'
       name: 爱视家去广告
