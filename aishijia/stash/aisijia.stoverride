@@ -1,0 +1,30 @@
+#!name = 爱视家去广告（dvr163）
+#!desc = 爱视家 App 广告位、开屏页、弹窗、云推广与云存储入口拦截（Stash Map Local，与 Surge 同语法）
+#!author = Hollowwill
+#!version = 1.0.0
+#!raw-url = https://raw.githubusercontent.com/Hollowwill521/scripts/main/stash/aisijia.stash.conf
+#!category = AdBlock
+
+[MITM]
+hostname = %APPEND% openapi.dvr163.com
+
+[Rule]
+DOMAIN-SUFFIX,statisticslinks.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,anythinktech.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,attrsense.com,REJECT-NO-DROP,pre-matching
+AND,((DOMAIN-SUFFIX,dvr163.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,statisticslinks.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,anythinktech.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,attrsense.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP
+DOMAIN-SUFFIX,dvr163.com,DIRECT
+
+[Map Local]
+^https?:\/\/openapi\.dvr163\.com(?::443)?\/app_adv\/adv data-type=text data="{"count":0,"list":[]}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/OperationSlotApi\/getOperationSlotList data-type=text data="{"ack":"200","msg":"ok","data":{"list":[]}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/ThirdAdAppApi\/adExposureRatioControl data-type=text data="{"ack":"200","msg":"ok","data":{"contentChanged":0}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/OssCloudGoods\/getFreeCloudGoods data-type=text data="{"ack":"200","msg":"ok","data":{"goods_count":0,"goods_list":[]}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/VideoDemo\/getVideoDemoToList data-type=text data="{"ack":"200","msg":"ok","data":[]}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/Activities\/listAppActivities data-type=text data="{"ack":"200","msg":"ok","data":{"list":[]}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/DvasApi\/getUserAndDeviceService data-type=text data="{"ack":"200","msg":"ok","data":{"list":[],"is_show_ad":0,"count":0}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/DvasApi\/distributorMallCustomization data-type=text data="{"ack":"200","msg":"ok","data":{"ossCloudBootPage":[],"enabledService":[],"ossCloudStore":[{"companyId":1801,"goodsDisplayStyle":1,"priceDisplayStyle":2,"noSlotDeviceServicePurchaseGuideSwitch":0,"averagePriceStyle":3}],"storageCardAssurance":{"orderListSwitch":0,"storeSwitch":[{"companyId":1801,"open":1}]},"homePopUpForFreeTrialAutoRenewalPackage":[],"wechatCallStore":[],"shareDevicePermissionSwitch":[{"alarmMessagePushSwitch":1,"cloudPlaybackViewSwitch":1,"cloudServiceBuySwitch":1,"companyId":1801,"deviceShareLimit":"10"}],"defaultMarketingSwitches":{"ossCloudStore":[1,2]},"ossCloudStoreVersion":1,"unpaidOrderReminderPositions":[1]}}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/openapi\.dvr163\.com(?::443)?\/custom\/clist\?method=list data-type=text data="{\"sslSwitch\":0,\"appCustomSwitch\":{\"hotStart\":1,\"hideDevEditPwd\":1,\"hideInclusiveMultiChannelDevEditPwdInlet\":0,\"inclusiveMultiChannelDevEditPwd\":1,\"hideBluetoothRestartForOwner\":0,\"hideBluetoothRestartForSharer\":0,\"hideBluetoothRestartForAdmin\":1,\"openCloudTipForViewFullVidel\":1,\"modelSwitchConfigStatus\":1,\"hideDualScreenMode\":1,\"definitionStatus\":1},\"custom_display\":[],\"realIp\":\"112.232.110.244\",\"newPayConfig\":{\"newPaySwitch\":1,\"appVersion\":\"1.0.0\"},\"openCloudTips\":\"开云存\",\"IOT4G\":1,\"cloudExpirationReminder\":{\"A\":\"7-9\",\"B\":\"5-7\"},\"maxPreviewDuration\":20,\"alarmReplayDurationForNoCloudUser\":10,\"companyIdAppCustomSwitch\":[{\"hotStart\":1,\"hideDevEditPwd\":1,\"hideInclusiveMultiChannelDevEditPwdInlet\":0,\"inclusiveMultiChannelDevEditPwd\":1,\"hideBluetoothRestartForOwner\":0,\"hideBluetoothRestartForSharer\":0,\"hideBluetoothRestartForAdmin\":1,\"openCloudTipForViewFullVidel\":1,\"modelSwitchConfigStatus\":1,\"hideDualScreenMode\":1,\"definitionStatus\":1,\"companyId\":1801}],\"companyIdAppConfig\":[{\"companyId\":1801}],\"modelPixelChangeConfig\":[{\"model\":\"C3L-Y-A6\",\"value\":\"1280,720;2304,1296\"},{\"model\":\"C3L-S-A6\",\"value\":\"1280,720;2304,1296\"},{\"model\":\"DSM1A\",\"value\":\"1200,1600;1732,2310\"},{\"model\":\"DSQ8A\",\"value\":\"1536,1536;2000,2000\"}],\"modelSwitchConfig\":[{\"model\":\"B3-Q-A-4G\",\"intelligentDetectionAlarm\":1,\"pushMessageAlarm\":0},{\"model\":\"B4-Q-APS-4G\",\"intelligentDetectionAlarm\":1,\"pushMessageAlarm\":0}],\"deviceAddErrorPushConfig\":{\"addErrorTimeLimit\":1800},\"thirdCaptchaInfo\":\"733fI5Ug/q93+50IhvnFwRlySYooo8MzcxpjB3F8LLsxkTzVcpHdaVo6rS0unCunm2Ho64A3TNBIANTfLQyzjiTsqHk8kIJqcOK2smN+ENE=\",\"cloud_pay\":[],\"app_adv\":[],\"cloud_trial_goods_ids\":[],\"openCloudTipForViewFullVidel\":false}" status-code=200 header="Content-Type:application/json"
