@@ -16,7 +16,8 @@ rules:
 
 http:
   mitm:
-    - openapi.dvr163.com
+    hostname:
+      - openapi.dvr163.com
   script:
     - match: '^https?:\/\/openapi\.dvr163\.com(?::443)?\/app_adv\/adv'
       name: 爱视家去广告
