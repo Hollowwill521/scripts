@@ -43,3 +43,13 @@ scripts/
 
 - **云存储入口移除 = clist 手术**（`cloud_trial_goods_ids=[]`、`openCloudTipForViewFullVidel=false`、`custom_display=[]`）。已验证：只动这一处不闪退；动 `device/device` 的 cap 或清空 `getDeviceEligibleGoods` 商品列表都会闪退（App 强解包）。
 - App 更新后接口路径/字段变化 → 重新抓包，更新 `data/endpoints.json` 并重新派生各平台文件。
+
+## 架构（2026-12-08 重构，参照 Yu9191/NeteasemusicAd）
+
+响应改写统一走 **`js/aisijia.js`**（跨平台 `$request`/`$done` API），各平台配置只负责接线：
+- Surge：模块内 `[Script]` http-response（Map Local 保留作双保险）
+- Loon：`.lpx` `[Script]` 段 `http-response <url> script-path=<js>`
+- Stash：`.stoverride` `http.script` 段 `match/script-path`
+- QX：`[rewrite_local]` 条目 `url = script-response-body=<js>`
+
+简单场景（整段空响应）也可用原生：Surge Map Local / Loon `reject_dict(200)` / Stash `reject-dict`。
