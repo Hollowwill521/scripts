@@ -1,12 +1,12 @@
-#!name = 爱视家去广告（dvr163）
-#!desc = 爱视家 App 广告位、开屏页、弹窗、云推广与云存储入口清理
-#!author = Hollowwill[https://github.com/Hollowwill521]
-#!category = 去广告
-#!icon = https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/icon.png
-#!system = iOS
-#!version = 1.0.0
-#!date = 2026-12-08
-#!sort = 100
+name: '爱视家去广告（dvr163）'
+desc: |-
+  爱视家 App 广告位、开屏页、弹窗、云推广与云存储入口清理
+  云存储入口已验证安全（custom/clist 手术）
+author: 'Hollowwill[https://github.com/Hollowwill521]'
+homepage: 'https://github.com/Hollowwill521/scripts'
+icon: 'https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/icon.png'
+category: '去广告'
+date: '2026-12-08'
 
 rules:
   - DOMAIN, statisticslinks.com, REJECT
@@ -16,51 +16,73 @@ rules:
 
 http:
   mitm:
-    hostname:
-      - openapi.dvr163.com
+    - openapi.dvr163.com
   script:
-    -
-      - match: ^https?:\/\/openapi\.dvr163\.com(?::443)?\/app_adv\/adv
-        binary-body-mode: false
-        requires-body: false
-        script-path: https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/js/aisijia.js
-    -
-      - match: ^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/OperationSlotApi\/getOperationSlotList
-        binary-body-mode: false
-        requires-body: false
-        script-path: https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/js/aisijia.js
-    -
-      - match: ^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/ThirdAdAppApi\/adExposureRatioControl
-        binary-body-mode: false
-        requires-body: false
-        script-path: https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/js/aisijia.js
-    -
-      - match: ^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/OssCloudGoods\/getFreeCloudGoods
-        binary-body-mode: false
-        requires-body: false
-        script-path: https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/js/aisijia.js
-    -
-      - match: ^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/VideoDemo\/getVideoDemoToList
-        binary-body-mode: false
-        requires-body: false
-        script-path: https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/js/aisijia.js
-    -
-      - match: ^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/Activities\/listAppActivities
-        binary-body-mode: false
-        requires-body: false
-        script-path: https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/js/aisijia.js
-    -
-      - match: ^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/DvasApi\/getUserAndDeviceService
-        binary-body-mode: false
-        requires-body: false
-        script-path: https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/js/aisijia.js
-    -
-      - match: ^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/DvasApi\/distributorMallCustomization
-        binary-body-mode: false
-        requires-body: false
-        script-path: https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/js/aisijia.js
-    -
-      - match: ^https?:\/\/openapi\.dvr163\.com(?::443)?\/custom\/clist\?method=list
-        binary-body-mode: false
-        requires-body: false
-        script-path: https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/js/aisijia.js
+    - match: '^https?:\/\/openapi\.dvr163\.com(?::443)?\/app_adv\/adv'
+      name: 爱视家去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/OperationSlotApi\/getOperationSlotList'
+      name: 爱视家去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/ThirdAdAppApi\/adExposureRatioControl'
+      name: 爱视家去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/OssCloudGoods\/getFreeCloudGoods'
+      name: 爱视家去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/VideoDemo\/getVideoDemoToList'
+      name: 爱视家去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/Activities\/listAppActivities'
+      name: 爱视家去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/DvasApi\/getUserAndDeviceService'
+      name: 爱视家去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/openapi\.dvr163\.com(?::443)?\/NewAppApi\/DvasApi\/distributorMallCustomization'
+      name: 爱视家去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/openapi\.dvr163\.com(?::443)?\/custom\/clist\?method=list'
+      name: 爱视家去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+
+script-providers:
+  爱视家去广告:
+    url: https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/js/aisijia.js
+    interval: 86400
