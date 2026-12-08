@@ -10,7 +10,7 @@
 ```
 scripts/
 ├── surge/aisijia.sgmodule    # Surge 模块（Map Local 静态响应，与已验证配置一致）
-├── stash/aisijia.stash.conf  # Stash 模块（Surge 同语法：Map Local + Rule + MITM）
+├── stash/aishijia.stoverride  # Stash 覆写（.stoverride：rules + http.mock 静态响应）
 ├── loon/aisijia.loon         # Loon 模块（MitM + Rewrite 静态 respond）
 ├── qx/
 │   ├── aisijia.qx.conf       # QX 配置片段（mitm + rules + rewrite）
@@ -21,7 +21,7 @@ scripts/
 ## 安装
 
 - **Surge**：模块管理 → 从 URL 导入 `surge/aisijia.sgmodule`
-- **Stash**：配置模块 → 导入 `stash/aisijia.stash.conf`
+- **Stash**：配置模块 → 导入 `stash/aishijia.stoverride`（Stash 覆写文件）
 - **Loon**：插件 → 添加 `loon/aisijia.loon`
 - **QX**：`qx/aisijia.qx.conf` 中 `[mitm]`/`[rewrite]` 整段粘贴到 conf 末尾，`[rules]` 条目并入 `[rules]` 段；`aisijia.js` 需能被 QX 远程加载（raw 直链）
 
