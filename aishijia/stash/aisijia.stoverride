@@ -1,12 +1,10 @@
-#!name = 爱视家去广告（dvr163）
-#!desc = 爱视家 App 广告位、开屏页、弹窗、云推广与云存储入口清理
-#!author = Hollowwill[https://github.com/Hollowwill521]
-#!category = 去广告
-#!icon = https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/icon.png
-#!system = iOS
-#!version = 1.0.0
-#!date = 2026-12-08
-#!sort = 100
+name: '爱视家去广告（dvr163）'
+desc: '爱视家 App 广告位、开屏页、弹窗、云推广与云存储入口清理（mock + JS 响应改写），支持 MitM。'
+author: 'Hollowwill'
+homepage: 'https://github.com/Hollowwill521/scripts'
+category: '去广告'
+date: '2026-12-08'
+version: '1.0.0'
 
 rules:
   - DOMAIN, statisticslinks.com, REJECT
