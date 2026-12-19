@@ -1,0 +1,56 @@
+{
+ "name": "微付乐充电小程序去广告（washpayer.com）",
+ "app": "扫描自助服务管家（微付乐充电桩小程序，wx10c33a420290536a）",
+ "baseline": "2026-12-17 Surge capture session 2026-12-17-073254, www.washpayer.com (342 requests)",
+ "rules": {
+  "reject_domains": [
+   "59ni.com",
+   "adyounger.com"
+  ],
+  "direct_domain": "washpayer.com",
+  "quic_block": [
+   "washpayer.com"
+  ]
+ },
+ "mitm_hosts": [
+  "www.washpayer.com"
+ ],
+ "map_local": [
+  {
+   "path": "/miniuser/wechat/getMiniAdConfig",
+   "method": "GET",
+   "note": "小程序第三方广告位：splash / banner.receipt / interstitial.receipt（APID 广告位 ID），清空即不加载广告",
+   "body": "{\"payload\":{\"adSource\":\"\",\"enabledPages\":[],\"thirdPartyAd\":{\"splash\":\"\",\"banner\":{\"receipt\":\"\"},\"interstitial\":{\"receipt\":\"\"}}},\"result\":1,\"description\":\"\"}"
+  },
+  {
+   "path": "/user/getOnsale",
+   "method": "GET",
+   "note": "促销 / 广告弹窗（onsaleId 驱动弹窗；抓包中返回空 payload）",
+   "body": "{\"payload\":{},\"result\":1,\"description\":\"\"}"
+  },
+  {
+   "path": "/ad/getPayAfterAd",
+   "method": "GET",
+   "note": "支付后广告（H5 阅读广告 / 支付成功跳转广告）；服务端无广告时即返回 adShow=noshow",
+   "body": "{\"payload\":{\"adShow\":\"noshow\"},\"result\":1,\"description\":\"\"}"
+  }
+ ],
+ "script_fields": [
+  {
+   "path": "/miniuser/supportMiniAppInfo",
+   "method": "POST",
+   "note": "引导页：showAdTip -> false（去掉“可能有第三方广告”提示），保留 promotions 等业务字段"
+  },
+  {
+   "path": "/user/message/equipmentPara",
+   "method": "GET",
+   "note": "设备参数：payAfterAd / payAfterUse -> false（关闭支付后/使用后广告开关），其余字段原样保留"
+  },
+  {
+   "path": "/common/getReceipt",
+   "method": "GET",
+   "note": "回执：adInfo -> null（回执页浮窗/跳转/横幅广告）"
+  }
+ ],
+ "script": "https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js"
+}
