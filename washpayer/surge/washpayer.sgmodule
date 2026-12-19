@@ -1,0 +1,24 @@
+#!name = 微付乐充电小程序去广告（washpayer.com）
+#!author = Hollowwill
+#!category = AdBlock
+#!desc = 微付乐充电小程序（washpayer.com）广告位、促销弹窗、支付后广告、回执广告清理（Map Local + 脚本）
+#!homepage = https://github.com/Hollowwill521/scripts
+#!version = 1.0.0
+#!date = 2026-12-19
+[MITM]
+hostname = %APPEND% www.washpayer.com
+
+[Rule]
+# 微付乐 H5 口令广告脚本（reject 广告域名；不拦截 washpayer 业务域名）
+DOMAIN-SUFFIX,59ni.com,REJECT-NO-DROP,pre-matching
+DOMAIN-SUFFIX,adyounger.com,REJECT-NO-DROP,pre-matching
+
+[Map Local]
+^https?:\/\/www\.washpayer\.com\/miniuser\/wechat\/getMiniAdConfig data-type=text data="{\"payload\":{\"adSource\":\"\",\"enabledPages\":[],\"thirdPartyAd\":{\"splash\":\"\",\"banner\":{\"receipt\":\"\"},\"interstitial\":{\"receipt\":\"\"}}},\"result\":1,\"description\":\"\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/www\.washpayer\.com\/user\/getOnsale data-type=text data="{\"payload\":{},\"result\":1,\"description\":\"\"}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/www\.washpayer\.com\/ad\/getPayAfterAd data-type=text data="{\"payload\":{\"adShow\":\"noshow\"},\"result\":1,\"description\":\"\"}" status-code=200 header="Content-Type:application/json"
+
+[Script]
+微付乐-supportMiniAppInfo = type=http-response, pattern=^https?:\/\/www\.washpayer\.com\/miniuser\/supportMiniAppInfo, script-path=https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js, requires-body=true, max-size=10485760, timeout=10
+微付乐-equipmentPara = type=http-response, pattern=^https?:\/\/www\.washpayer\.com\/user\/message\/equipmentPara, script-path=https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js, requires-body=true, max-size=10485760, timeout=10
+微付乐-getReceipt = type=http-response, pattern=^https?:\/\/www\.washpayer\.com\/common\/getReceipt, script-path=https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js, requires-body=true, max-size=10485760, timeout=10
