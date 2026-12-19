@@ -1,0 +1,63 @@
+name: '微付乐充电小程序去广告（washpayer.com）'
+desc: '微付乐充电小程序广告位/促销弹窗/支付后广告/回执广告清理（JS 响应改写）。'
+author: 'Hollowwill'
+homepage: 'https://github.com/Hollowwill521/scripts'
+category: '去广告'
+date: '2026-12-19'
+version: '1.0.0'
+
+rules:
+  - DOMAIN-SUFFIX, 59ni.com, REJECT
+  - DOMAIN-SUFFIX, adyounger.com, REJECT
+
+http:
+  mitm:
+    - www.washpayer.com
+  script:
+    - match: '^https?:\/\/www\.washpayer\.com\/miniuser\/wechat\/getMiniAdConfig'
+      name: 微付乐小程序去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/www\.washpayer\.com\/user\/getOnsale'
+      name: 微付乐小程序去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/www\.washpayer\.com\/ad\/getPayAfterAd'
+      name: 微付乐小程序去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/www\.washpayer\.com\/miniuser\/supportMiniAppInfo'
+      name: 微付乐小程序去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/www\.washpayer\.com\/user\/message\/equipmentPara'
+      name: 微付乐小程序去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+    - match: '^https?:\/\/www\.washpayer\.com\/common\/getReceipt'
+      name: 微付乐小程序去广告
+      type: response
+      require-body: true
+      binary-mode: true
+      max-size: 10485760
+      timeout: 20
+
+script-providers:
+  微付乐小程序去广告:
+    url: https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js
+    interval: 86400
