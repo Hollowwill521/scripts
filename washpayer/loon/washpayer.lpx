@@ -1,0 +1,23 @@
+#!name=微付乐充电小程序去广告（washpayer.com）
+#!desc=微付乐充电小程序广告位/促销弹窗/支付后广告/回执广告清理
+#!author=Hollowwill[https://github.com/Hollowwill521]
+#!tag=去广告
+#!system=ios
+#!loon_version=3.5.1(978)
+#!homepage=https://github.com/Hollowwill521/scripts
+#!date=2026-12-19
+
+[Rule]
+DOMAIN-SUFFIX, 59ni.com, REJECT
+DOMAIN-SUFFIX, adyounger.com, REJECT
+
+[Script]
+http-response ^https?:\/\/www\.washpayer\.com\/miniuser\/wechat\/getMiniAdConfig script-path=https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js, requires-body=false, timeout=10, tag=washpayer
+http-response ^https?:\/\/www\.washpayer\.com\/user\/getOnsale script-path=https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js, requires-body=false, timeout=10, tag=washpayer
+http-response ^https?:\/\/www\.washpayer\.com\/ad\/getPayAfterAd script-path=https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js, requires-body=false, timeout=10, tag=washpayer
+http-response ^https?:\/\/www\.washpayer\.com\/miniuser\/supportMiniAppInfo script-path=https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js, requires-body=true, timeout=10, tag=washpayer
+http-response ^https?:\/\/www\.washpayer\.com\/user\/message\/equipmentPara script-path=https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js, requires-body=true, timeout=10, tag=washpayer
+http-response ^https?:\/\/www\.washpayer\.com\/common\/getReceipt script-path=https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js, requires-body=true, timeout=10, tag=washpayer
+
+[MitM]
+hostname = www.washpayer.com
