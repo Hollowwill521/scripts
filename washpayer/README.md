@@ -49,3 +49,16 @@ washpayer/
 - 响应体是 brotli 压缩的 JSON（`content-encoding: br`）；Map Local 直接返回 `application/json` 明文，前端正常解析。
 - 字段手术只改广告相关开关，不做整段替换（避免业务字段缺失导致页面异常）。
 - 小程序更新后接口/字段变化 → 重新抓包，更新 `data/endpoints.json` 后跑 `python3 gen.py` 重新派生。
+
+## 扫码直达小程序充电页（302）
+
+设备二维码内容是 `http://www.washpayer.com/userLogin?l=<logicalCode>`。插件加了一条 302 重定向：扫码打开该链接时，直接跳转到微信明文 URL Scheme，微信内置浏览器会弹出"是否打开小程序"并直达小程序充电页（实测可行）：
+
+```
+^https?://www\.washpayer\.com/userLogin\?l=([0-9A-Za-z]+).*   →   weixin://dl/business/?appid=wx10c33a420290536a&path=pages/device/selectPort&query=logicalCode%3D$1&env_version=release   302
+```
+
+- 平台写法：Surge `[URL Rewrite] <pat> <loc> 302`；Loon `[Rewrite] <pat> 302 <loc>`；QX `[rewrite_local] <pat> url 302 <loc>`；Stash `http.url-rewrite: - '<pat> <loc> 302'`
+- 不再走的官方链路：userLogin → 微信 OAuth → H5 引导页 → 点"启动设备"（`wx-open-launch-weapp`）→ 小程序
+- 注意：微信 webview 拦截 JS 自动跳 `weixin://`（试过 Map Local 替换成自动跳转 HTML 会被拦），但 **HTTP 302 重定向可以**（2026-12-20 用户实测）。
+- `$1` 是扫码 URL 的 `logicalCode`，任意设备通用。
