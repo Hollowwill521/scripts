@@ -1,10 +1,10 @@
 #!name = 微付乐充电小程序去广告（washpayer.com）
 #!author = Hollowwill
 #!category = AdBlock
-#!desc = 微付乐充电小程序（washpayer.com）广告位、促销弹窗、支付后广告、回执广告清理（Map Local + jq 字段手术）
+#!desc = 微付乐充电小程序（washpayer.com）去广告 + 扫码 302 直达小程序充电页
 #!homepage = https://github.com/Hollowwill521/scripts
-#!version = 1.0.0
-#!date = 2026-12-19
+#!version = 1.1.0
+#!date = 2026-12-20
 [MITM]
 hostname = %APPEND% www.washpayer.com
 
@@ -14,6 +14,10 @@ DOMAIN-SUFFIX,59ni.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,adyounger.com,REJECT-NO-DROP,pre-matching
 DOMAIN-SUFFIX,washpayer.com,DIRECT // 微付乐小程序
 AND,((DOMAIN-SUFFIX,washpayer.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-DROP // 强制回落 TCP 走 MITM
+
+[URL Rewrite]
+# 扫码直达小程序充电页：userLogin?l=<logicalCode> → 302 微信明文 URL Scheme
+^https?://www\.washpayer\.com/userLogin\?l=([0-9A-Za-z]+).* weixin://dl/business/?appid=wx10c33a420290536a&path=pages/device/selectPort&query=logicalCode%3D$1&env_version=release 302
 
 [Map Local]
 ^https?:\/\/www\.washpayer\.com\/miniuser\/wechat\/getMiniAdConfig data-type=text data="{\"payload\":{\"adSource\":\"\",\"enabledPages\":[],\"thirdPartyAd\":{\"splash\":\"\",\"banner\":{\"receipt\":\"\"},\"interstitial\":{\"receipt\":\"\"}}},\"result\":1,\"description\":\"\"}" status-code=200 header="Content-Type:application/json"
