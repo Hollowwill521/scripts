@@ -39,7 +39,7 @@
   {
    "path": "/miniuser/supportMiniAppInfo",
    "method": "POST",
-   "note": "引导页：showAdTip -> false（去掉“可能有第三方广告”提示），保留 promotions 等业务字段"
+   "note": "引导页：showAdTip/showSplashAd -> false，simpleGuidePage -> true（极简引导页：只有“启动设备”按钮）"
   },
   {
    "path": "/user/message/equipmentPara",
