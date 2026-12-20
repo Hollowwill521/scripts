@@ -6,11 +6,8 @@
 #!loon_version=3.5.1(978)
 #!homepage=https://github.com/Hollowwill521/scripts
 #!icon=https://raw.githubusercontent.com/Hollowwill521/scripts/main/aishijia/icon.png
-#!date=2026-12-08
-
-[Argument]
-开关-去广告 = type=select,editable=false
-选项-去广告 = 1
+#!date=2026-12-20
+#!remark=2026-12-20 修复：删除 [Argument] 中语法错误的无效参数两行（插件内未引用）
 
 [Rule]
 DOMAIN, statisticslinks.com, REJECT
