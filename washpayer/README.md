@@ -31,7 +31,7 @@ washpayer/
 | 1 | `/miniuser/wechat/getMiniAdConfig` | 小程序第三方广告位：`thirdPartyAd.splash` / `banner.receipt` / `interstitial.receipt`（APID 广告位 ID） | Map Local：`adSource=""`、`enabledPages=[]`、三个广告位 ID 置空 |
 | 2 | `/user/getOnsale` | 促销 / 广告弹窗（`onsaleId` 驱动弹窗） | Map Local：`payload={}` |
 | 3 | `/ad/getPayAfterAd` | 支付后广告（H5 阅读广告 / 支付成功跳转） | Map Local：`adShow="noshow"`（服务端无广告时本来就是这个值） |
-| 4 | `/miniuser/supportMiniAppInfo` | 引导页“温馨提示：可能有第三方广告” | 字段手术：`showAdTip=false`、`showSplashAd=false`（保留 promotions 等业务字段） |
+| 4 | `/miniuser/supportMiniAppInfo` | 引导页“温馨提示：可能有第三方广告” | 字段手术：`showAdTip=false`、`showSplashAd=false`、`simpleGuidePage=true`（极简引导页，只剩“启动设备”按钮） |
 | 5 | `/user/message/equipmentPara` | 设备参数里的支付后/使用后广告开关 | 字段手术：`payAfterAd=false`、`payAfterUse=false`（保留其余 35 个业务字段） |
 | 6 | `/common/getReceipt` | 回执页广告（浮窗 / 跳转 / 横幅 `adInfo`） | 字段手术：`payload.adInfo=null` |
 
