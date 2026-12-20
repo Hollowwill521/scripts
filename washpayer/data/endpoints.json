@@ -52,5 +52,11 @@
    "note": "回执：adInfo -> null（回执页浮窗/跳转/横幅广告）"
   }
  ],
- "script": "https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js"
+ "script": "https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js",
+ "redirect": {
+  "note": "扫码直达小程序充电页：userLogin?l=<logicalCode> → 302 到微信明文 URL Scheme（微信内实测 302 跳 weixin:// 可行）。$1 为捕获的 logicalCode",
+  "pattern": "^https?://www\\.washpayer\\.com/userLogin\\?l=([0-9A-Za-z]+).*",
+  "location": "weixin://dl/business/?appid=wx10c33a420290536a&path=pages/device/selectPort&query=logicalCode%3D$1&env_version=release",
+  "status": 302
+ }
 }
