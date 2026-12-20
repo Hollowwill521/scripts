@@ -21,6 +21,6 @@ AND,((DOMAIN-SUFFIX,washpayer.com,extended-matching),(PROTOCOL,QUIC)),REJECT-NO-
 ^https?:\/\/www\.washpayer\.com\/ad\/getPayAfterAd data-type=text data="{\"payload\":{\"adShow\":\"noshow\"},\"result\":1,\"description\":\"\"}" status-code=200 header="Content-Type:application/json"
 
 [Body Rewrite]
-http-response-jq ^https?:\/\/www\.washpayer\.com\/miniuser\/supportMiniAppInfo '.payload.showAdTip = false | .payload.showSplashAd = false'
+http-response-jq ^https?:\/\/www\.washpayer\.com\/miniuser\/supportMiniAppInfo '.payload.showAdTip = false | .payload.showSplashAd = false | .payload.simpleGuidePage = true'
 http-response-jq ^https?:\/\/www\.washpayer\.com\/user\/message\/equipmentPara '.payload.payAfterAd = false | .payload.payAfterUse = false'
 http-response-jq ^https?:\/\/www\.washpayer\.com\/common\/getReceipt '.payload.adInfo = null'
