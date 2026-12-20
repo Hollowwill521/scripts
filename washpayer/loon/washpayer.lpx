@@ -1,15 +1,19 @@
 #!name=微付乐充电小程序去广告（washpayer.com）
-#!desc=微付乐充电小程序广告位/促销弹窗/支付后广告/回执广告清理
+#!desc=微付乐充电小程序去广告 + 扫码直达小程序充电页
 #!author=Hollowwill[https://github.com/Hollowwill521]
 #!tag=去广告
 #!system=ios
 #!loon_version=3.5.1(978)
 #!homepage=https://github.com/Hollowwill521/scripts
-#!date=2026-12-19
+#!date=2026-12-20
 
 [Rule]
 DOMAIN-SUFFIX, 59ni.com, REJECT
 DOMAIN-SUFFIX, adyounger.com, REJECT
+
+[Rewrite]
+# 扫码直达小程序充电页：userLogin?l=<logicalCode> → 302 微信明文 URL Scheme
+^https?://www\.washpayer\.com/userLogin\?l=([0-9A-Za-z]+).* 302 weixin://dl/business/?appid=wx10c33a420290536a&path=pages/device/selectPort&query=logicalCode%3D$1&env_version=release
 
 [Script]
 http-response ^https?:\/\/www\.washpayer\.com\/miniuser\/wechat\/getMiniAdConfig script-path=https://raw.githubusercontent.com/Hollowwill521/scripts/main/washpayer/js/washpayer.js, requires-body=false, timeout=10, tag=washpayer
