@@ -67,7 +67,7 @@
   // 4) 引导页：去掉“可能有第三方广告”提示（保留 promotions 等业务字段）
   if (url.indexOf("/miniuser/supportMiniAppInfo") !== -1) {
     editJson(function (j) {
-      if (j && j.payload) j.payload.showAdTip = false;
+      if (j && j.payload) { j.payload.showAdTip = false; j.payload.simpleGuidePage = true; }
       return true;
     });
     return;
