@@ -1,0 +1,13 @@
+#!name=锅圈食汇签到
+#!desc=锅圈食汇小程序自动签到、自动任务。积分可兑换饮料啤酒、抵用券等福利。进入「会员/任务中心」自动保存登录凭证，每日 08:20 自动签到+领任务。
+#!author=TG@ZenMoFiShi
+#!homepage=https://github.com/ZenmoFeiShi/Qx
+#!category=签到
+#!version=1.0
+
+[Script]
+http-request ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup) script-path=https://raw.githubusercontent.com/Hollowwill521/scripts/main/GQSH.ls,tag=锅圈签到,enable=true
+cron "20 8 * * *" script-path=https://raw.githubusercontent.com/Hollowwill521/scripts/main/GQSH.ls,tag=锅圈签到与积分任务,timeout=300,enable=true
+
+[MITM]
+hostname = apigw.zzgqsh.com
