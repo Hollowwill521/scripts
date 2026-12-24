@@ -1,0 +1,19 @@
+name: Telegram重定向
+desc: 将公开/私有消息、话题、频道、邀请和手机号链接转到指定 Telegram 客户端（argument 改 app 值：tg/sg/turrit/ime/ng/lingo/rg）
+author: Hollowwill521
+version: 1.0.0
+http:
+  mitm:
+    - t.me
+    - telegram.me
+    - telegram.dog
+  script:
+    - match: '^https?:\/\/(?:t\.me|telegram\.me|telegram\.dog)(?::(?:80|443))?\/'
+      name: tg-redirect
+      type: request
+      require-body: false
+      argument: 'tg'
+  script-providers:
+    tg-redirect:
+      url: https://raw.githubusercontent.com/Hollowwill521/scripts/main/Telegram%E9%87%8D%E5%AE%9A%E5%90%91/js/Telegram%E9%87%8D%E5%AE%9A%E5%90%91.js
+      interval: 86400
