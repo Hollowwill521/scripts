@@ -8,12 +8,12 @@
 
 ## 安装
 
-- Surge：`surge/Telegram重定向.sgmodule`，在模块参数里改 `app`
-- Loon：`loon/Telegram重定向.lpx`，在插件设置里选目标客户端
-- Quantumult X：`qx/Telegram重定向.qx.conf`，默认官方；改客户端需在脚本持久化里写 `tg_redirect_app`（如 `rg`）
-- Stash：`stash/Telegram重定向.stoverride`，改 `argument` 的值
+- Surge：`Telegram重定向.sgmodule`，在模块参数里改 `app`
+- Loon：`Telegram重定向.lpx`，在插件设置里选目标客户端
+- Quantumult X：`Telegram重定向.qx.conf`，默认官方；改客户端需在脚本持久化里写 `tg_redirect_app`（如 `rg`）
+- Stash：`Telegram重定向.stoverride`，改 `argument` 的值
 
-脚本：`js/Telegram重定向.js`（单一跨平台 JS，各平台配置只负责接线）
+脚本：`Telegram重定向.js`（单一跨平台 JS，各平台配置只负责接线）
 
 ## 注意
 
