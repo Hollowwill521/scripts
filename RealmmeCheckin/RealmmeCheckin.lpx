@@ -1,0 +1,19 @@
+#!name=临境每日签到
+#!desc=realmme.org（临境 Emby）每日自动签到；在插件参数中填写账号密码即可复用，周一至周日各在不同随机时段触发，另有 12:41 兜底时段，已签到自动跳过
+#!author=WorkBuddy
+#!date=2026-12-26
+#!tag=签到,任务
+
+[Argument]
+email=input,"",type=string,tag=账号,desc=realmme.org 登录邮箱
+password=input,"",type=string,tag=密码,desc=realmme.org 登录密码
+
+[Script]
+cron "13 8 * * 1" then script("https://raw.githubusercontent.com/Hollowwill521/scripts/main/RealmmeCheckin/RealmmeCheckin.js", {${email}, ${password}}) with tag="临境签到", timeout=300
+cron "37 9 * * 2" then script("https://raw.githubusercontent.com/Hollowwill521/scripts/main/RealmmeCheckin/RealmmeCheckin.js", {${email}, ${password}}) with tag="临境签到", timeout=300
+cron "11 10 * * 3" then script("https://raw.githubusercontent.com/Hollowwill521/scripts/main/RealmmeCheckin/RealmmeCheckin.js", {${email}, ${password}}) with tag="临境签到", timeout=300
+cron "47 8 * * 4" then script("https://raw.githubusercontent.com/Hollowwill521/scripts/main/RealmmeCheckin/RealmmeCheckin.js", {${email}, ${password}}) with tag="临境签到", timeout=300
+cron "23 11 * * 5" then script("https://raw.githubusercontent.com/Hollowwill521/scripts/main/RealmmeCheckin/RealmmeCheckin.js", {${email}, ${password}}) with tag="临境签到", timeout=300
+cron "5 9 * * 6" then script("https://raw.githubusercontent.com/Hollowwill521/scripts/main/RealmmeCheckin/RealmmeCheckin.js", {${email}, ${password}}) with tag="临境签到", timeout=300
+cron "53 10 * * 0" then script("https://raw.githubusercontent.com/Hollowwill521/scripts/main/RealmmeCheckin/RealmmeCheckin.js", {${email}, ${password}}) with tag="临境签到", timeout=300
+cron "41 12 * * *" then script("https://raw.githubusercontent.com/Hollowwill521/scripts/main/RealmmeCheckin/RealmmeCheckin.js", {${email}, ${password}}) with tag="临境签到兜底", timeout=300
