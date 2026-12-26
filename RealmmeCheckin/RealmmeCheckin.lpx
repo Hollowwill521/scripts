@@ -1,6 +1,8 @@
 #!name=临境每日签到
 #!desc=realmme.org（临境 Emby）每日自动签到；在插件参数中填写账号密码即可复用，周一至周日各在不同随机时段触发，另有 12:41 兜底时段，已签到自动跳过
-#!author=WorkBuddy
+#!author=Hollowwill521
+#!homepage=https://github.com/Hollowwill521/scripts
+#!category=签到
 #!date=2026-12-26
 #!tag=签到,任务
 
