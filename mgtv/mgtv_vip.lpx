@@ -1,0 +1,14 @@
+#!name = 芒果TV解锁会员
+#!desc = 芒果 TV 播放接口替换 ticket 解锁会员（原 mgtv_vip.snippet 改写为原生 Loon 新版语法，去除 script.hub 依赖并复用上游脚本以同步更新 ticket）
+#!author = 怎么肥事
+#!homepage = https://github.com/ZenmoFeiShi/Qx
+#!loon_version = 3.5.1(983)
+#!date = 2026-05-14
+#!tag = 芒果TV,解锁
+#!type = normal
+
+[Script]
+request if ${url} ~= /^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source/ then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mgtv_vip.js") with timeout=20, tag="芒果TV解锁会员"
+
+[Mitm]
+hostname = mobile-stream.api.mgtv.com
